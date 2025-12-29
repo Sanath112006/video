@@ -1,0 +1,27 @@
+<div class="container">
+  <header>
+    <h1>🎥 Video Annotation Tool</h1>
+    <p>Built with MEAN Stack (MongoDB, Express, Angular, Node)</p>
+  </header>
+
+  <section class="upload-section">
+    <h2>Upload a Video</h2>
+    <input type="file" (change)="onFileSelected($event)" accept="video/*" />
+    <button (click)="uploadVideo()">Upload</button>
+  </section>
+
+  <section class="video-section" *ngIf="videoUrl">
+    <h2>Preview Video</h2>
+    <video width="600" controls [src]="videoUrl"></video>
+  </section>
+
+  <section class="annotations" *ngIf="annotations.length > 0">
+    <h2>Annotations</h2>
+    <ul>
+      <li *ngFor="let ann of annotations">
+        <strong>{{ ann.timestamp | date:'mm:ss' }}</strong> — {{ ann.comment }}
+      </li>
+    </ul>
+  </section>
+</div>
+
